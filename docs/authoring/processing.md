@@ -1,0 +1,97 @@
+# Processing and candidate providers
+
+These directories have different dispatch contracts. A `main` export does not replace `getCmds`, and a returned string does not always mean “insert this.” All examples below are inert documentation until deliberately installed and invoked.
+
+## Code transformers
+
+`code/` handles the host's code-selection workflow. Export `main(context)` and return a nonempty changed string when the transformer applies; return nothing when it does not. The runtime walks `.js`/`.cjs` modules recursively (depth setting 13), can expand the editor selection, and can repeat passes until transformations stabilize.
+
+```js
+export function main({text}) {
+  if (text !== 'sample_token') return
+  return 'sampleValue'
+}
+```
+
+The context contains current `text`, original `source`, previous `lastText`, `lines`, `startLine`, current-window `hwnd`, parsed candidate `cmds`, and internal progress fields. `ins` is an optional mapping used for subsequent placeholder search/input. `isFirst` is recalculated during the pipeline; do not use it as a persistent state flag.
+
+The dispatcher accepts a truthy return only if it differs from current `text` and previous `to`. It stores the replacement in both `context.to` and `context.text` and records the module in `filesDone`. Once a replacement is ready, the runtime performs the paste. Return the replacement text and leave pasting to the runtime. Do not return booleans, arrays, or host-result objects. Avoid mutation unrelated to the transformation. Editor selection and input operations can take effect before your module is called, so do not use this workflow as an offline text-processing harness.
+
+The pipeline checks the foreground window against its captured `hwnd` and bounds selection expansion, but these checks do not replace target verification. It may fall back to clipboard processing unless the host requested code-only handling. Use an explicit, narrow condition to avoid claiming arbitrary selections.
+
+## Copy workflow
+
+`copy/` is host-indexed using leading metadata and literal child cases, similarly to commands. It is distinct from clipboard candidate providers. The host sends `runCopy`, and runtime `request/run-copy.js` retrieves copy-history/selection data before calling `f.runJsCmd(data, true)`.
+
+Export `main({argStr, child, index, lines, copies, context})`. Here `argStr` is the selected candidate copy text, `index` identifies that candidate, `copies` contains the candidate texts, and `lines` contains its associated lines. The bridge can iterate multiple candidates when the selected index is zero. Return `true` or `false` to communicate the handled result expected by the copy workflow; the first boolean ends that multi-candidate loop, including `false`. Nonboolean/undefined results can allow iteration to continue.
+
+The `isForCopy` path returns the script result directly and skips ordinary argument restoration, `f.initArgStr()`, and automatic `sendToFast`. Parse this invocation's `argStr` yourself. Do not rely on current `f.args`, `f.lastExpression`, or `f.searchArgs` having been initialized for the copy. Returning replacement text alone does not paste it; any authorized transformation must use an explicit input helper. Keep operations short: the host waits up to five seconds for its request.
+
+Use the command structural convention for a new module, including a `default`. The copy loader has its own metadata parser; for example, its no-argument marker is `// noArg` rather than the command loader's `// @noArg`. Do not assume all command/input annotations transfer to this directory.
+
+## Clipboard command providers
+
+Create modules under `clipboard-cmd/text/`, `html/`, `files/`, or `image/` for the corresponding incoming `type`. The host's file-drop producer sends `type: 'files'` with a `files` array. The runtime uses the type unchanged as the directory name; its older comments saying `file` are not the producer contract. The runtime scans only that type's directory, with depth setting 5. Export `getCmds(content)` and either a module-level `run(command)` or a `run` function on each candidate.
+
+```js
+export function getCmds({text}) {
+  if (typeof text !== 'string' || !text.trim()) return []
+  return [{name: 'Show character count', count: text.length}]
+}
+
+export function run({count}) {
+  f.info(`Characters: ${count}`, true)
+}
+```
+
+Save the example as `clipboard-cmd/text/count.js`. It offers a candidate when the host requests clipboard actions; merely receiving an ordinary clipboard-change notification updates state but does not call every provider.
+
+The payload may include `type`, `text`, `html`, `files`, source-window fields, `fromFile`, `disable`, `isSearch`, and code-processing flags. For text, the runtime normalizes line endings to `\n`; lazy properties include `textTrim`, `textTrimEnd`, and a copied `lines` array. HTML/file/image content has different fields. Image input is validated and decoded to `imagePngBuffer`; `imagePngBase64` is removed, and decoded PNG size is limited to 16 MiB.
+
+`getCmds` may return an array or `{cmdsHigh: [], cmds: [], cmdsLow: []}`. High-priority entries default `isDefault` to `true` when unspecified. Candidate fields sent to the host include `name`, `tip`, `tips`, `id`, `icon`, `isShowLater`, `canArgs`, `isDefault`, and source `filePath`. Other fields stay in the retained command object for `run`.
+
+At selection, the runtime merges clipboard content, candidate fields, and host run fields before calling `run`. A module-level `run` takes precedence over candidate-level `run`; use one style consistently. Auto-generated IDs are suitable for ordinary ephemeral candidates. Do not invent persistent IDs unless you deliberately handle collisions and the previous-command rerun behavior.
+
+Keep `getCmds` a fast, side-effect-free query. Each provider is raced against a 500 ms timeout, which stops waiting but does not cancel its work. Search mode can restrict discovery to filenames ending `-search.js`/`-search.cjs`; `lang/<language>/` segments further filter by `f.editCodeType`. The code-processing path may query providers without publishing their returned list. Internal perfect-match behavior can also stop further scanning.
+
+Clipboard state and candidate closures have bounded retention (roughly five minutes). New clipboard generations release previous text/HTML/image payloads. Do not retain sensitive clipboard content, log full payloads, or assume the original target window is still active when a user eventually selects an action. Async `run` callbacks are not awaited by the selection dispatcher; catch and report their failures inside the callback.
+
+For shared conversion with optional application-specific behavior, use the
+[registered feature-adapter contracts](../reference/optional-integrations.md#load-an-optional-feature-adapter).
+Resolve the adapter again when a deferred command runs; do not retain a private
+callback under the generic provider's grant. Shared JSON/YAML helpers remain
+reusable without copying application schemas into runtime.
+
+## Focus command providers
+
+`focus-cmd/` exports `getCmds(focusContent)` returning an array and `run(command)` or per-candidate `run`. Discovery uses depth setting 2. The host's foreground-window event updates `f.fast.currentWindow`, then requests candidates unless it explicitly skips them.
+
+`focusContent` carries window fields such as `hwnd`, `process`, `title`, optional file/project context, current `clipboard`, and an `AbortSignal` named `signal`. Check it before and after asynchronous work. Switching windows or canceling the focus scan aborts old queries, but your own I/O only cancels if you pass or honor the signal.
+
+```js
+export function getCmds({process, signal}) {
+  if (signal.aborted || process !== 'notepad') return []
+  return [{name: 'Describe this window', isDefault: true}]
+}
+
+export function run({hwnd, title}) {
+  if (hwnd !== f.fast.currentWindow.hwnd) return
+  f.info(title || 'Untitled', true)
+}
+```
+
+Published fields are `name`, `type`, `id`, `tip`, `filePath`, and `isDefault`. The selected callback receives merged focus/candidate data and `argStr` from the host's selected-action arguments. Candidate-level `run` can override the module export in this provider. The runtime does not populate ordinary command globals for this path or await the selected callback's promise.
+
+Focus queries run concurrently. Although each query has a three-second timeout flag, the collected list is published after about 300 ms following discovery; later results are discarded. Treat 300 ms as a responsiveness constraint, not a guaranteed execution window. Do not perform the action in `getCmds`, and recheck the live target in `run`.
+
+## Query command providers
+
+`on-input/` is a flat directory of `getCmds({input})` plus `run(command)` providers. `input` is the command-window text from the host, not editor line contents or a keypress event. The host debounces eligible visible-command-window changes by 300 ms; this is not called for every character in every application.
+
+Return an array of candidates. The runtime retains `{input, ...candidate}` and uses the clipboard command registry/selection path, but only publishes each candidate's `name`, `id`, and source `filePath`. The module-level `run` wins over candidate-level `run`. No explicit provider timeout is applied here, so slow work blocks the sequential scan. Bound work yourself and handle errors. This directory is separate from a `cmd/` file's exported [`onInput`](commands.md#results-and-callbacks) callback.
+
+`f.addRun` and `f.addFocusRuns` are runtime-installed registrations from the clipboard/focus handlers. Their facade placeholders can be no-ops before those lazy handlers load. Prefer the directory's `getCmds` return contract instead of assuming direct registration is always ready.
+
+## Source anchors
+
+Pinned paths in [sources](../reference/sources.md): runtime `handlers/code.js`, `handlers/clipboard.js`, `handlers/focus.js`, `handlers/js-command.js`, `request/run-copy.js`, `utils/f-input.js`, `utils/util.js`, and `fast.js`; host `fast/loader/Copy.cs`, `fast/CmdBeanHandler.cs`, and `fast/MainWindow.xaml.cs`. Follow [safety](../foundation/safety.md) for clipboard privacy, target checks, and execution authority.

@@ -1,0 +1,40 @@
+# Capability-to-source map
+
+Choose a capability below and open its topic. If you still need a detail, read
+only the relevant source and stop once the contract is clear. Names are search
+keywords. They do not establish signatures or identify every exposed field as a
+supported script API. For version boundaries, see [sources](sources.md).
+
+This map follows the local runtime facade inspected on 2026-10-13. GitHub links
+point to `main` for navigation; local working-tree additions may differ or be
+unpublished. Verify the selected checkout rather than treating these links as
+immutable pins. This was source inspection, without importing or running FastJS.
+
+| Need | Selective topic | Runtime source and discovery keywords |
+| --- | --- | --- |
+| Make a constant configurable; source defaults, saved overrides and reset | [Field declarations](../authoring/configuration.md#declaration-local-metadata), then [defaults](../authoring/configuration.md#defaults-are-inspected-never-evaluated-for-the-form) only if needed | `@config`, `@label`, `@desc`; [metadata discovery](https://github.com/mmsan/fastjs-runtime/blob/main/utils/feature-metadata.js) and [runtime overrides](https://github.com/mmsan/fastjs-runtime/blob/main/utils/feature-runtime.js). Read the variable normally; no separate settings getter or `@default` annotation. |
+| Live window/clipboard/URL context and invocation snapshots | [Current state](core-ui.md#current-state-is-observational) | [Declarations and URL accessors](https://github.com/mmsan/fastjs-runtime/blob/f14026a7773c2539a428638c1ecee5b0b57faa6c/utils/f-core.js#L120), [bridge writers](https://github.com/mmsan/fastjs-runtime/blob/f14026a7773c2539a428638c1ecee5b0b57faa6c/fast.js); [version boundary](sources.md#environment-context-update). Runtime-owned observations, not writable feature settings. |
+| Host observations, locale, messages, UI | [Core and UI](core-ui.md#output-and-ui) | [f-core](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-core.js) (`fast`, platform libraries); [f-message](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-message.js) (`info`, `error`, messaging); [f-ui](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-ui.js) (`show`, dialogs); [facade/i18n](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f.js) (`t`, `tLong`, locale) |
+| Timing, callbacks, runtime state | [Core and UI](core-ui.md#timing-and-subscriptions) | [f-time](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-time.js) (`sleep`, `debounce`); [f-command-state](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-command-state.js) (command state); [f-accessors](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-accessors.js) (`lastRunnedJs`, `currentImport`); [startup](https://github.com/mmsan/fastjs-runtime/blob/main/fast.js) (event subscriptions and later assignments) |
+| Keyboard and pointer instruction scripts | [Key scripts](key-script.md) | [f-command](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-command.js) (`scriptSync`, command arguments); [input instance](https://github.com/mmsan/fastjs-runtime/blob/main/utils/input.js) (`input.script`, `moveto`, `clickLeft`, `waitShow`) |
+| Clipboard, selection, cursor, native requests | [Input and automation](input-automation.md#clipboard-and-selection) | [f-input](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-input.js) (clipboard and handler registration); [f-input-commands](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-input-commands.js) (`emit`, cursor movement, windows); [f-select](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-select.js) (`paste`, selection); [input instance](https://github.com/mmsan/fastjs-runtime/blob/main/utils/input.js) (`inputString`, `inputCode`) |
+| OCR, screenshots, image matching and image files | [Input and automation](input-automation.md), then [Data and files](data-files.md) if working with files | [f-image](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-image.js) (`ocr`, compression); [f-fast](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-fast.js) (Host helpers, screenshot/image operations); [f-input-commands](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-input-commands.js) (image/text native requests) |
+| Browser and IDE integration, environment predicates | [Browser and editor](browser-editor.md#editor-bridge) | [f-chrome](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-chrome.js) (`sendToChrome`, navigation); [editorBridge namespace](https://github.com/mmsan/fastjs-runtime/blob/main/utils/editor-bridge.js) (`isLive`, `getCurrentInfo`, `input`, `openFile`, `subscribe`); [f-platform](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-platform.js) (`isCode`, language/process predicates) |
+| Script state, period data, credentials | [Data and files](data-files.md#feature-owned-storage) | [storage installation](https://github.com/mmsan/fastjs-runtime/blob/main/utils/script-storage.js) (`db.get`, `db.set`, collection methods, `atomicUpdate`, `dataToday`, `dataWeek`, `flushData`); [credential namespace](https://github.com/mmsan/fastjs-runtime/blob/main/utils/credential.js) (`get`, `exists`, `save`, `remove`, `delete`) |
+| Files, paths, conversions, cache, common helpers | [Data and files](data-files.md#files-and-paths) | [f-file](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-file.js) (file/path and inflection helpers); [f-io](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-io.js) (file I/O); [f-common](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-common.js) (cache, navigation and common integrations) |
+| Strings, formatting, input-language parsing | [Data and files](data-files.md#text-and-input-formatting), or [Input and automation](input-automation.md) for editor input | [f-string](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-string.js) (`formatInputText`, YAML, punctuation); [f-str](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-str.js) (indentation/text formatting); [f-keywords](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-keywords.js) (keyword/language parsing); [f-command](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-command.js) (`getArg`, expressions) |
+| HTTP, Python, processes, specialized external services | [Data and files](data-files.md#http-shell-and-callback-boundaries) | [f-network](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-network.js) (`get`, `post`, `runPy`, service helpers); [f-command](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-command.js) (`cmd`, process execution); [f-common](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-common.js) and [f-fast](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f-fast.js) (specialized integrations) |
+| Identity, configuration, optional application adapters | [Script configuration](script-configuration.md), or [Optional integrations](optional-integrations.md) | [startup assignments](https://github.com/mmsan/fastjs-runtime/blob/main/fast.js) (`featureSpace`, `loadFeatureById`, configuration); explicit SQL/conversion helpers and application-owned MQTT are routed by the optional-integrations topic |
+
+The map routes every module spread into [the facade](https://github.com/mmsan/fastjs-runtime/blob/main/utils/f.js),
+plus its accessor prototype, `input`, `editorBridge`, `credential`, storage
+installation and startup additions. Open the owning source for its complete
+exports, parameter defaults, return behavior and dependencies. Third-party
+objects exposed by the facade retain their own library contracts.
+
+Transport clients, `__*` state, callback maps and accessor bookkeeping are
+implementation references. `isLiveJs` starts as a no-op; `addRun`/`addFocusRuns`
+are placeholders until their handlers load. Storage installation replaces the
+facade's initial infrastructure `db` with script-owned storage. Namespace presence
+does not establish bridge liveness, vault authority or service configuration.
+

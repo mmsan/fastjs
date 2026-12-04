@@ -1,0 +1,19 @@
+{
+  "name": "fastjs",
+  "version": "1.0.0",
+  "description": "私有命令库模板",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./*"
+  },
+  "engines": {
+    "node": ">=24.19.0"
+  },
+  "dependencies": {
+    "fastjs-runtime": "file:../fastjs-runtime"
+  },
+  "scripts": {
+    "start": "node fast.js -dev"
+  }
+}
