@@ -48,9 +48,9 @@ See the [detailed setup guide](docs/foundation/setup.en.md) for ZIP downloads, r
 | Project | Purpose |
 | --- | --- |
 | This repository, `fastjs` | Your scripts, application dependencies and custom utilities; user onboarding |
-| [fastjs-runtime](https://github.com/mmsan/fastjs-runtime/blob/main/README.en.md) | Shared features, utilities, script loading, communication and hot reload |
+| [fastjs-runtime](https://github.com/mmsan/fastjs-runtime) | Shared features, utilities, script loading, communication and hot reload |
 | [Python scripts](https://github.com/mmsan/fastpy) | Python command scripts used with the main app |
-| [FastGoTo host source](https://github.com/mmsan/fast/blob/main/README.en.md) | Product introduction, privacy-related implementation, auditing and source-build comparison |
+| [FastGoTo host source](https://github.com/mmsan/fast) | Product introduction, privacy-related implementation, auditing and source-build comparison |
 
 For JavaScript, the host starts your selected script project, which loads the shared runtime. You do not need the author's personal script library or a separately started runtime. The complete product also needs a matching Core component; see the [privacy guide](https://github.com/mmsan/fast/blob/main/PRIVACY.en.md) for its boundaries.
 
