@@ -49,7 +49,7 @@ This repository, `fastjs`, is the user starting point and a template for your Ja
 
 **Get the complete application:** Download the installer from the [FastGoTo website](https://fastgoto.com/en/). This template or the host source alone is not a complete runnable product.
 
-When a complete package includes Node.js and the shared runtime, users do not need a separate Node installation or npm commands. An independent source project requires Node.js **>= 24.19.0** and a sibling `fastjs-runtime` directory; see the quick-start guide for the steps.
+When a complete package includes Node.js and the shared runtime, users do not need a separate Node installation or npm commands. An independent source project requires Node.js **>= 24.19.0**. Use a template release whose pinned `fastjs-runtime` version is available on npm, then run `npm ci` in the project directory.
 
 ## Where do my features go?
 

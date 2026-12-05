@@ -11,7 +11,7 @@
     "node": ">=24.19.0"
   },
   "dependencies": {
-    "fastjs-runtime": "file:../fastjs-runtime"
+    "fastjs-runtime": "1.0.0"
   },
   "scripts": {
     "start": "node fast.js -dev"

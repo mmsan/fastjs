@@ -34,28 +34,16 @@ Install Node.js **24.19.0 or later** (including npm). Then reopen PowerShell and
 
 You do not need to know Git to obtain the source:
 
-1. Open the [fastjs template repository](https://github.com/mmsan/fastjs) and the [fastjs-runtime public runtime](https://github.com/mmsan/fastjs-runtime).
-2. Choose **Code → Download ZIP** on each page, then extract the archives. If the maintainer specifies source versions for your product version, use those versions; do not mix incompatible old and new versions.
-3. Name the extracted project root folders `fastjs` and `fastjs-runtime` (remove suffixes such as `-main`) and place them in the same parent directory. Opening either directory should show `package.json` directly, without an extra nested folder of the same name.
-
-Place both source directories under the same parent directory. The following example uses `C:\FastGoToProjects`; you can choose your own location:
-
-```text
-C:\FastGoToProjects\
-├─ fastjs-runtime\
-└─ fastjs\
-```
-
-Run these commands in PowerShell in order, continuing only after each step succeeds:
+1. Open the [fastjs template repository](https://github.com/mmsan/fastjs) and choose a template release for your FastGoTo version. The template pins a `fastjs-runtime` version in `package.json`. Use a release whose pinned runtime is available on npm.
+2. Choose **Code → Download ZIP**, then extract it into your project directory, such as `C:\FastGoToProjects\fastjs`. That directory should contain `package.json`, `package-lock.json`, and `fast.js`.
+3. In PowerShell, open your project directory and install the dependencies from the lockfile.
 
 ```powershell
-cd "C:\FastGoToProjects\fastjs-runtime"
-npm install
-cd "..\fastjs"
-npm install
+cd "C:\FastGoToProjects\fastjs"
+npm.cmd ci
 ```
 
-The template uses the sibling runtime through `file:../fastjs-runtime`. Installing an npm package with the same name does not replace this step. If PowerShell's script execution policy blocks `npm.ps1`, use `npm.cmd install`.
+`npm ci` installs the pinned runtime in your project's `node_modules`. If your npm mirror has yet to sync that version, add `--registry=https://registry.npmjs.org/` for this installation.
 
 Right-click the FastGoTo icon in the Windows notification area, open Settings (设置), find the **Node.js** project directory setting, and select `C:\FastGoToProjects\fastjs`. Select the directory containing `fast.js`, `package.json`, and `utils/f.js`, rather than `cmd` or `fastjs-runtime`. The configuration field is `Project.Nodejs` (written as `project.nodejs` in older configuration).
 

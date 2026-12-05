@@ -34,28 +34,16 @@
 
 获取源码不要求会使用 Git：
 
-1. 打开 [fastjs 模板仓库](https://github.com/mmsan/fastjs)和 [fastjs-runtime 公共运行库](https://github.com/mmsan/fastjs-runtime)。
-2. 在各自页面选择 **Code → Download ZIP**，然后解压。如果维护者为你的产品版本指定了源码版本，使用指定版本，不要混用不兼容的新旧版本。
-3. 将解压后的项目根文件夹分别命名为 `fastjs` 和 `fastjs-runtime`（去掉 `-main` 等后缀），放到同一个父目录。两个目录打开后都应直接看到 `package.json`，不要再多套一层同名文件夹。
-
-把两个源码目录放在同一父目录下。以下以 `C:\FastGoToProjects` 为例，可以换成你自己的位置：
-
-```text
-C:\FastGoToProjects\
-├─ fastjs-runtime\
-└─ fastjs\
-```
-
-在 PowerShell 中依次执行，每步成功后再继续：
+1. 打开 [fastjs 模板仓库](https://github.com/mmsan/fastjs)，选择与当前 FastGoTo 配套的模板版本。模板在 `package.json` 中固定了 `fastjs-runtime` 版本，请使用这个运行库版本已在 npm 发布的模板。
+2. 选择 **Code → Download ZIP**，然后解压到自己的项目目录，例如 `C:\FastGoToProjects\fastjs`。该目录应直接包含 `package.json`、`package-lock.json` 和 `fast.js`。
+3. 在 PowerShell 中进入项目目录，按锁文件安装依赖。
 
 ```powershell
-cd "C:\FastGoToProjects\fastjs-runtime"
-npm install
-cd "..\fastjs"
-npm install
+cd "C:\FastGoToProjects\fastjs"
+npm.cmd ci
 ```
 
-模板通过 `file:../fastjs-runtime` 使用同级运行库，不要用安装同名 npm 包来代替这一步。如果 PowerShell 的脚本执行策略阻止 `npm.ps1`，可以使用 `npm.cmd install`。
+`npm ci` 会把固定版本的运行库安装到项目自己的 `node_modules`。如果 npm 镜像还没有同步该版本，可以为本次安装加上 `--registry=https://registry.npmjs.org/`。
 
 右键 Windows 通知区域的 FastGoTo 图标，打开“设置”，找到 **Node.js** 项目目录项，选为 `C:\FastGoToProjects\fastjs`。应选择包含 `fast.js`、`package.json` 和 `utils/f.js` 的目录，不是 `cmd` 或 `fastjs-runtime` 目录。配置字段名为 `Project.Nodejs`（旧配置写作 `project.nodejs`）。
 
