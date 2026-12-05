@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://fastgoto.com/en/">Website &amp; Demos</a> | <a href="https://fastgoto.com/en/docs/">User guide</a> | <a href="#environment-setup">Getting started</a> | <a href="https://github.com/mmsan/fastjs/blob/main/docs/README.en.md">Script development &amp; API reference</a>
+  <a href="https://fastgoto.com/">Website &amp; Demos</a> | <a href="https://fastgoto.com/en/docs/">User guide</a> | <a href="#environment-setup">Getting started</a> | <a href="https://github.com/mmsan/fastjs/blob/main/docs/README.en.md">Script development &amp; API reference</a>
 </p>
 
 <p align="center">English | <a href="README.zh-CN.md">中文</a></p>
