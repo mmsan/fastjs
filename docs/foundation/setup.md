@@ -45,9 +45,9 @@ npm.cmd ci
 
 `npm ci` 会把固定版本的运行库安装到项目自己的 `node_modules`。如果 npm 镜像还没有同步该版本，可以为本次安装加上 `--registry=https://registry.npmjs.org/`。
 
-右键 Windows 通知区域的 FastGoTo 图标，打开“设置”，找到 **Node.js** 项目目录项，选为 `C:\FastGoToProjects\fastjs`。应选择包含 `fast.js`、`package.json` 和 `utils/f.js` 的目录，不是 `cmd` 或 `fastjs-runtime` 目录。配置字段名为 `Project.Nodejs`（旧配置写作 `project.nodejs`）。
+右键 Windows 通知区域的 FastGoTo 图标，打开 **设置 → 应用和目录 → Node.js**，选为 `C:\FastGoToProjects\fastjs`。应选择包含 `fast.js`、`package.json` 和 `utils/f.js` 的目录，不是 `cmd` 或 `fastjs-runtime` 目录。配置字段名为 `Project.Nodejs`（旧配置写作 `project.nodejs`）。
 
-由 FastGoTo 启动和连接脚本服务，不要额外执行 `npm start` 启动第二份服务。如果修改目录后服务没有就绪，先确认没有需要保留的运行中任务，再从托盘退出 FastGoTo 并重新打开，查看启动错误提示。
+由 FastGoTo 启动和连接脚本服务，不要额外执行 `npm start` 启动第二份服务。修改目录后，先完成需要保留的运行中任务，再从托盘退出 FastGoTo 并重新打开，查看启动错误提示。
 
 ## 运行第一个命令
 
@@ -93,7 +93,7 @@ export function main({child}) {
 | --- | --- |
 | npm 安装报错 | 停在失败的这一步，保留报错信息；确认 Node 版本、网络和所在目录。不要带着安装错误继续配置主程序 |
 | 本地 README 的文档或 AI 指引打不开 | 安装包只包含示例和部分入口文件，完整文档请打开 [GitHub 文档索引](https://github.com/mmsan/fastjs/blob/main/docs/README.md) |
-| 找不到 `fastjs-runtime` | 源码方式是否保持同级目录，是否先后完成两次依赖安装，设置是否指向应用目录 |
+| 找不到 `fastjs-runtime` | 检查是否已在应用目录中成功运行 `npm ci`，以及设置是否指向该目录 |
 | 搜不到 `hello` 或新命令 | 是否编辑当前选中的项目，文件是否保存到 `cmd/`，是否保留注释和函数结构，是否显式禁用。必要时在无运行中任务时退出并重开主程序以重新加载 |
 | 提示需要配置或身份冲突 | 打开脚本配置查看具体字段/冲突；不要靠更改已有 ID 绕过错误 |
 | 找得到命令但执行失败 | 查看主程序和 Node 的启动/执行错误，确认使用匹配版本，不要反复启动 Node 副本 |
@@ -105,6 +105,6 @@ export function main({child}) {
 
 启动链是 FastGoTo → 应用 `fast.js` → `fastjs-runtime/fast.js`。主程序准备 Node 的启动身份和通信会话。`npm start`（`node fast.js -dev`）仅用于配套开发流程，不能替代主程序的会话准备；缺少握手会退出。不要复制、记录或自行生成会话凭据。
 
-完整安装由主程序传入 `FASTJS_RUNTIME_ROOT` 指向受保护的公共运行库。源码方式通过 `node_modules/fastjs-runtime` 加载，并根据链接识别可编辑运行库。普通用户不需要手工设置这些变量。Node.js 项目目录留空在不同安装布局下行为不同，不要把它当成通用停用开关。
+完整安装由主程序传入 `FASTJS_RUNTIME_ROOT` 指向受保护的公共运行库。源码方式通过 `node_modules/fastjs-runtime` 加载 npm 安装的运行库。普通用户不需要手工设置这些变量。Node.js 项目目录留空在不同安装布局下行为不同，不要把它当成通用停用开关。
 
 热更新与进程重连的边界见[运行时](runtime.md)，检查方式见[验证说明](verification.md)。语法检查、源码核对和模拟检查都不能代替真实 Windows 安装验收。不要为了排错结束机器上的所有 `node.exe` 进程。

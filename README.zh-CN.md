@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://fastgoto.com/zh-cn/docs/">使用文档</a> | <a href="https://fastgoto.com">功能演示</a> | <a href="#安装并运行第一个命令">安装上手</a> | <a href="https://github.com/mmsan/fastjs/blob/main/docs/README.md">脚本开发与 API 参考</a>
+  <a href="https://fastgoto.com/zh-CN/">官网与演示</a> | <a href="https://fastgoto.com/zh-cn/docs/">使用文档</a> | <a href="#环境准备">安装上手</a> | <a href="https://github.com/mmsan/fastjs/blob/main/docs/README.md">脚本开发与 API 参考</a>
 </p>
 
 <p align="center"><a href="README.md">English</a> | 中文</p>
@@ -22,6 +22,26 @@ FastGoTo 把命令、快捷输入、热键、一键处理、自动化和笔记�
 </picture>
 
 **例如，把屏幕内容变成一次输入。** 用 OCR 从截图提取文字 → 按需整理内容 → 输入到目标窗口。你也可以用图像匹配辅助定位，把反复复制和点选的步骤合成一个命令，再按自己的环境配置。
+
+<a name="安装并运行第一个命令"></a>
+
+## 环境准备
+
+1. 从 [FastGoTo 官网](https://fastgoto.com/zh-CN/)下载并安装 FastGoTo。只用随附脚本库时，保留默认设置，直接跳到第 4 步，无需安装 Git、Node.js 或依赖。
+2. 如果要用自己的脚本库，先确认终端中可以使用 Git 和 Node.js **24.19.0 或更高版本**（含 npm），再运行：
+
+   ```powershell
+   git clone https://github.com/mmsan/fastjs.git
+   cd fastjs
+   npm install
+   ```
+
+   如果 PowerShell 阻止运行 `npm.ps1`，用 `npm.cmd install`。npm 会自动安装锁定版本的 `fastjs-runtime`，无需另行克隆运行库。
+
+3. 打开 **设置 → 应用和目录 → Node.js**，选中包含 `fast.js` 和 `package.json` 的那层目录，再退出并重开 FastGoTo。由 FastGoTo 启动脚本服务，无需另跑 `npm start`。
+4. 在主窗口搜索并运行主命令 `hello`，看到 `Hello, FastJS!` 后，即可新建 `hello-script`。 [FastGoTo 官网快速开始](https://fastgoto.com/zh-cn/docs/quickstart/#quick-start).
+
+如需下载 ZIP、用 `npm ci` 按锁文件复现安装，或排查问题，请看[详细安装说明](docs/foundation/setup.md)。
 
 ## 相关项目
 
@@ -39,17 +59,6 @@ FastGoTo 把命令、快捷输入、热键、一键处理、自动化和笔记�
 本仓库 `fastjs` 是用户入门入口，也是创建自己 JavaScript 脚本库的模板。你可以从 `hello` 示例开始修改，也可以让 AI 按文档协助编写。
 
 **脚本需要配套的 FastGoTo Windows 主应用。** 只下载模板或安装同名 Node 包，不能代替完整产品；项目分工见[相关项目](#相关项目)。
-
-## 安装并运行第一个命令
-
-1. 阅读[安装与快速上手](https://github.com/mmsan/fastjs/blob/main/docs/foundation/setup.md)，根据手上的版本选择完整安装包或源码项目方式。
-2. 启动 FastGoTo，单击 Windows 通知区域的 FastGoTo 图标打开命令窗口。
-3. 搜索 `hello`，选中主命令并按 Enter。看到 `Hello, FastJS!` 就说明示例已经运行成功。
-4. 按快速上手中的示例创建自己的命令，或使用下面的 AI 提示词。
-
-**获取完整程序：** 请从 [FastGoTo 官网](https://fastgoto.com/zh-CN/)下载安装。只下载本模板或主程序源码，不能组成可独立运行的完整产品。
-
-完整安装包包含配套 Node.js 和公共运行库时，普通用户无需另装 Node 或执行 npm。独立源码项目需要 Node.js **>= 24.19.0**。选择所固定的 `fastjs-runtime` 版本已在 npm 发布的模板，在项目目录运行 `npm ci`。
 
 ## 把自己的功能放在哪里？
 

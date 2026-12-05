@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://fastgoto.com/en/docs/">User guide</a> | <a href="https://fastgoto.com">Feature demos</a> | <a href="#install-and-run-your-first-command">Getting started</a> | <a href="https://github.com/mmsan/fastjs/blob/main/docs/README.en.md">Script development &amp; API reference</a>
+  <a href="https://fastgoto.com/en/">Website &amp; Demos</a> | <a href="https://fastgoto.com/en/docs/">User guide</a> | <a href="#environment-setup">Getting started</a> | <a href="https://github.com/mmsan/fastjs/blob/main/docs/README.en.md">Script development &amp; API reference</a>
 </p>
 
 <p align="center">English | <a href="README.zh-CN.md">中文</a></p>
@@ -22,6 +22,26 @@ FastGoTo brings commands, quick input, hotkeys, one-key processing, automation a
 </picture>
 
 **For example, turn on-screen content into one input action:** extract text from a screenshot with OCR → organize it as needed → type it into the target window. You can also add image matching to help locate a target and collect repeated copying and clicking into one command, configured for your own environment.
+
+<a name="install-and-run-your-first-command"></a>
+
+## Environment setup
+
+1. Download and install FastGoTo from the [FastGoTo website](https://fastgoto.com/en/). If you only want to use the bundled script library, keep the default settings and skip to step 4. You can skip Git, Node.js, and dependency installation.
+2. To use your own script library, make sure Git and Node.js **24.19.0 or later** (including npm) are available in your terminal, then run:
+
+   ```powershell
+   git clone https://github.com/mmsan/fastjs.git
+   cd fastjs
+   npm install
+   ```
+
+   If PowerShell blocks `npm.ps1`, use `npm.cmd install`. npm installs the locked version of `fastjs-runtime` automatically, so you can skip cloning the runtime.
+
+3. Open **Settings → Applications and directories → Node.js** and select the folder containing `fast.js` and `package.json`. Exit and reopen FastGoTo. FastGoTo starts the script service, so skip `npm start`.
+4. Search for and run the main `hello` command. Once you see `Hello, FastJS!`, create `hello-script`. [Quick start on the FastGoTo website](https://fastgoto.com/en/docs/quickstart/#quick-start).
+
+See the [detailed setup guide](docs/foundation/setup.en.md) for ZIP downloads, reproducible installs with `npm ci`, and troubleshooting.
 
 ## Related projects
 
@@ -39,17 +59,6 @@ For JavaScript, the host starts your selected script project, which loads the sh
 This repository, `fastjs`, is the user starting point and a template for your JavaScript script library: example files and folders you can edit. Start with the included `hello` command, then add your own features. You can also ask an AI coding assistant to follow these docs.
 
 **Scripts require the matching FastGoTo Windows main app.** Downloading this template or installing a similarly named Node package does not replace the complete product. See [Related projects](#related-projects) for the roles of each repository.
-
-## Install and run your first command
-
-1. Read [Setup and quick start](https://github.com/mmsan/fastjs/blob/main/docs/foundation/setup.en.md) and choose the complete installer or source-project workflow for your version.
-2. Start FastGoTo and click its icon in the Windows notification area to open the command window.
-3. Search for `hello`, select the main command and press Enter. Seeing `Hello, FastJS!` confirms that the example ran successfully.
-4. Follow the quick-start example to create your own command, or use the AI prompt below.
-
-**Get the complete application:** Download the installer from the [FastGoTo website](https://fastgoto.com/en/). This template or the host source alone is not a complete runnable product.
-
-When a complete package includes Node.js and the shared runtime, users do not need a separate Node installation or npm commands. An independent source project requires Node.js **>= 24.19.0**. Use a template release whose pinned `fastjs-runtime` version is available on npm, then run `npm ci` in the project directory.
 
 ## Where do my features go?
 

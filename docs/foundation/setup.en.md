@@ -45,9 +45,9 @@ npm.cmd ci
 
 `npm ci` installs the pinned runtime in your project's `node_modules`. If your npm mirror has yet to sync that version, add `--registry=https://registry.npmjs.org/` for this installation.
 
-Right-click the FastGoTo icon in the Windows notification area, open Settings (设置), find the **Node.js** project directory setting, and select `C:\FastGoToProjects\fastjs`. Select the directory containing `fast.js`, `package.json`, and `utils/f.js`, rather than `cmd` or `fastjs-runtime`. The configuration field is `Project.Nodejs` (written as `project.nodejs` in older configuration).
+Right-click the FastGoTo icon in the Windows notification area, open **Settings → Applications and directories → Node.js**, and select `C:\FastGoToProjects\fastjs`. Select the directory containing `fast.js`, `package.json`, and `utils/f.js`, rather than `cmd` or `fastjs-runtime`. The configuration field is `Project.Nodejs` (written as `project.nodejs` in older configuration).
 
-FastGoTo starts and connects to the script service. Do not also run `npm start` to start a second service. If the service is not ready after changing the directory, first confirm there are no running tasks you need to keep, then exit FastGoTo from the tray and reopen it. Check any startup error messages.
+FastGoTo starts and connects to the script service. Do not also run `npm start` to start a second service. After changing the directory, finish any running tasks you need to keep, then exit FastGoTo from the tray and reopen it. Check any startup error messages.
 
 ## Run your first command
 
@@ -93,7 +93,7 @@ Keep `utils/f.js`; if you have no custom utilities, it can contain only `export 
 | --- | --- |
 | npm installation fails | Stop at the failed step and retain the error message. Check your Node version, network, and current directory. Do not continue configuring the host while installation errors remain |
 | Documentation or AI guidance links in the local README do not open | The installer includes only examples and some entry files. Open the [GitHub documentation index](https://github.com/mmsan/fastjs/blob/main/docs/README.en.md) for the full documentation |
-| `fastjs-runtime` cannot be found | For a source installation, check that the directories are siblings, that both dependency installations completed in order, and that Settings points to the application directory |
+| `fastjs-runtime` cannot be found | For a source installation, check that `npm ci` completed in the application directory and that Settings points to that directory |
 | `hello` or a new command does not appear in search | Check that you edited the currently selected project, saved the file in `cmd/`, retained its comments and function structure, and did not explicitly disable it. If necessary, exit and reopen the host to reload when no tasks are running |
 | Required configuration or an identity conflict is reported | Open Script configuration to inspect the specific fields/conflicts. Do not bypass the error by changing an existing ID |
 | The command is found but fails to run | Check host and Node startup/execution errors and confirm matching versions. Do not repeatedly start additional Node instances |
@@ -105,6 +105,6 @@ Keep `utils/f.js`; if you have no custom utilities, it can contain only `export 
 
 The startup chain is FastGoTo → application `fast.js` → `fastjs-runtime/fast.js`. The host prepares Node's startup identity and communication session. `npm start` (`node fast.js -dev`) is only for the accompanying development workflow; it cannot replace the host's session preparation and exits without a handshake. Do not copy, log, or generate session credentials yourself.
 
-For a complete installation, the host passes `FASTJS_RUNTIME_ROOT` pointing to the protected public runtime. A source installation loads through `node_modules/fastjs-runtime` and identifies the editable runtime from the link. Ordinary users do not need to set these variables manually. Leaving the Node.js project directory empty behaves differently across installation layouts; do not treat it as a universal disable switch.
+For a complete installation, the host passes `FASTJS_RUNTIME_ROOT` pointing to the protected public runtime. A source installation loads the npm package through `node_modules/fastjs-runtime`. Ordinary users do not need to set these variables manually. Leaving the Node.js project directory empty behaves differently across installation layouts; do not treat it as a universal disable switch.
 
 See [Runtime fundamentals](runtime.md) for the boundaries between hot reload and process reconnection, and the [verification guide](verification.md) for checks. Syntax checks, source inspection, and simulated checks do not replace acceptance checks on a real Windows installation. Do not terminate every `node.exe` process on the machine for troubleshooting.
