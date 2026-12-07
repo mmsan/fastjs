@@ -36,7 +36,7 @@ FastGoTo brings commands, quick input, hotkeys, one-key processing, automation a
    npm install
    ```
 
-   If PowerShell blocks `npm.ps1`, use `npm.cmd install`. npm installs the locked version of `fastjs-runtime` automatically, so you can skip cloning the runtime.
+   If PowerShell blocks `npm.ps1`, use `npm.cmd install`. On the first install, npm resolves `fastjs-runtime@latest` and creates a lockfile for your project.
 
 3. Open **Settings → Applications and directories → Node.js** and select the folder containing `fast.js` and `package.json`. Exit and reopen FastGoTo. FastGoTo starts the script service, so skip `npm start`.
 4. Search for and run the main `hello` command. Once you see `Hello, FastJS!`, create `hello-script`. [Quick start on the FastGoTo website](https://fastgoto.com/en/docs/quickstart/#quick-start).

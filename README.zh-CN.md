@@ -36,7 +36,7 @@ FastGoTo 把命令、快捷输入、热键、一键处理、自动化和笔记�
    npm install
    ```
 
-   如果 PowerShell 阻止运行 `npm.ps1`，用 `npm.cmd install`。npm 会自动安装锁定版本的 `fastjs-runtime`，无需另行克隆运行库。
+   如果 PowerShell 阻止运行 `npm.ps1`，用 `npm.cmd install`。首次安装会自动获取 `fastjs-runtime@latest`，并生成项目自己的锁文件。
 
 3. 打开 **设置 → 应用和目录 → Node.js**，选中包含 `fast.js` 和 `package.json` 的那层目录，再退出并重开 FastGoTo。由 FastGoTo 启动脚本服务，无需另跑 `npm start`。
 4. 在主窗口搜索并运行主命令 `hello`，看到 `Hello, FastJS!` 后，即可新建 `hello-script`。 [FastGoTo 官网快速开始](https://fastgoto.com/zh-cn/docs/quickstart/#quick-start).

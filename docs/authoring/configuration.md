@@ -86,10 +86,10 @@ Fill the required output folder before execution.
 // @desc Title used for generated reports
 const reportTitle = 'Report'
 
+// @configRequired outputDir
 // @config outputDir dir
 // @label Output folder
 // @desc Choose where generated reports belong
-// @configRequired outputDir
 const outputDir = ''
 
 export function main({child}) {
@@ -107,8 +107,9 @@ commands. The metadata parser reads source without importing the module.
 For each field:
 
 - Use `// @config variableName type`, then optional `// @label ...`,
-  `// @desc ...` and `// @configRequired variableName`, directly above one
-  matching `const`, `let` or `var` declaration. The variable name is mandatory;
+  and `// @desc ...`, directly above one matching `const`, `let` or `var`
+  declaration. Put `// @configRequired variableName` before the `@config`
+  line for required fields. The variable name is mandatory;
   it cannot be inferred from `@config type`. Prefer top-level declarations for
   feature-wide settings. An exported declaration is also supported.
 - Use one identifier and, normally, an explicit initializer. Avoid destructuring, several bindings
@@ -231,8 +232,8 @@ JavaScript and does not save configuration.
 
 ## Required values, Save and reset
 
-Add `// @configRequired fieldName` beside the field's annotation block, as in
-the `outputDir` example above. It marks presence, not business validity.
+Put `// @configRequired fieldName` before the field's `@config` line, as in
+the `outputDir` example above. It checks whether a value is present.
 
 | Effective value | Override / required behavior |
 | --- | --- |

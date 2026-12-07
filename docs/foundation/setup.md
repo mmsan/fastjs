@@ -34,16 +34,18 @@
 
 获取源码不要求会使用 Git：
 
-1. 打开 [fastjs 模板仓库](https://github.com/mmsan/fastjs)，选择与当前 FastGoTo 配套的模板版本。模板在 `package.json` 中固定了 `fastjs-runtime` 版本，请使用这个运行库版本已在 npm 发布的模板。
-2. 选择 **Code → Download ZIP**，然后解压到自己的项目目录，例如 `C:\FastGoToProjects\fastjs`。该目录应直接包含 `package.json`、`package-lock.json` 和 `fast.js`。
-3. 在 PowerShell 中进入项目目录，按锁文件安装依赖。
+1. 打开 [fastjs 模板仓库](https://github.com/mmsan/fastjs)，选择与当前 FastGoTo 配套的模板版本。
+2. 选择 **Code → Download ZIP**，然后解压到自己的项目目录，例如 `C:\FastGoToProjects\fastjs`。该目录应直接包含 `package.json` 和 `fast.js`。
+3. 在 PowerShell 中进入项目目录，安装依赖。
 
 ```powershell
 cd "C:\FastGoToProjects\fastjs"
-npm.cmd ci
+npm.cmd install
 ```
 
-`npm ci` 会把固定版本的运行库安装到项目自己的 `node_modules`。如果 npm 镜像还没有同步该版本，可以为本次安装加上 `--registry=https://registry.npmjs.org/`。
+`npm install` 首次安装时解析 npm 的 `fastjs-runtime@latest`，并生成项目自己的 `package-lock.json`。以后运行 `npm.cmd update fastjs-runtime` 获取新版，或用 `npm.cmd ci` 复现锁文件里的版本。如果 npm 镜像还没有同步运行库版本，可以为本次安装加上 `--registry=https://registry.npmjs.org/`。
+
+首次安装还会在 `package.json` 中生成项目的 `fastgoto.libraryId`。重新安装依赖或移动同一个项目时，请保留此 ID。如果禁用了 npm 生命周期脚本，安装后运行 `node scripts/init-library.mjs`。
 
 右键 Windows 通知区域的 FastGoTo 图标，打开 **设置 → 应用和目录 → Node.js**，选为 `C:\FastGoToProjects\fastjs`。应选择包含 `fast.js`、`package.json` 和 `utils/f.js` 的目录，不是 `cmd` 或 `fastjs-runtime` 目录。配置字段名为 `Project.Nodejs`（旧配置写作 `project.nodejs`）。
 
@@ -58,6 +60,10 @@ npm.cmd ci
 示例位于 [`cmd/hello.js`](../../cmd/hello.js)，返回文本由 [`utils/f.js`](../../utils/f.js) 中的 `templateGreeting` 生成。`upper` 子命令演示把问候语转为大写。
 
 有效的新脚本默认启用，不需要逐个进行信任审批或创建签名密钥。显式禁用、必填配置缺失、身份冲突或主程序服务/授权问题仍可能阻止运行。需要调整时，右键托盘图标打开“脚本配置”，或选中命令按 F1，根据具体提示处理。详见[脚本配置](../authoring/configuration.md)。
+
+## 连接已解压的 Fast Bridge
+
+如果你用 Chrome 的「加载已解压的扩展程序」安装了 Fast Bridge，在 FastGoTo 的「脚本配置」中找到 `host-init/fast-bridge.js`，将 **Fast Bridge extension directory** 设为 Chrome 实际加载的目录。该目录包含 `manifest.json`。保存后，已启用的初始化脚本会给当前主程序会话登记该扩展。
 
 ## 写一个自己的命令
 
@@ -93,7 +99,7 @@ export function main({child}) {
 | --- | --- |
 | npm 安装报错 | 停在失败的这一步，保留报错信息；确认 Node 版本、网络和所在目录。不要带着安装错误继续配置主程序 |
 | 本地 README 的文档或 AI 指引打不开 | 安装包只包含示例和部分入口文件，完整文档请打开 [GitHub 文档索引](https://github.com/mmsan/fastjs/blob/main/docs/README.md) |
-| 找不到 `fastjs-runtime` | 检查是否已在应用目录中成功运行 `npm ci`，以及设置是否指向该目录 |
+| 找不到 `fastjs-runtime` | 检查是否已在应用目录中成功运行 `npm install`，以及设置是否指向该目录 |
 | 搜不到 `hello` 或新命令 | 是否编辑当前选中的项目，文件是否保存到 `cmd/`，是否保留注释和函数结构，是否显式禁用。必要时在无运行中任务时退出并重开主程序以重新加载 |
 | 提示需要配置或身份冲突 | 打开脚本配置查看具体字段/冲突；不要靠更改已有 ID 绕过错误 |
 | 找得到命令但执行失败 | 查看主程序和 Node 的启动/执行错误，确认使用匹配版本，不要反复启动 Node 副本 |

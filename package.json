@@ -11,9 +11,10 @@
     "node": ">=24.19.0"
   },
   "dependencies": {
-    "fastjs-runtime": "1.0.0"
+    "fastjs-runtime": "latest"
   },
   "scripts": {
+    "postinstall": "node scripts/init-library.mjs",
     "start": "node fast.js -dev"
   }
 }
