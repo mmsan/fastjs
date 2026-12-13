@@ -57,7 +57,7 @@ npm.cmd install
 2. 输入 `hello`，选择主命令（不是 `upper` 子命令），按 Enter。
 3. 应看到 `Hello, FastJS!`。第一次无需输入参数或修改示例。找得到命令说明索引可用；看见问候语才说明脚本执行成功。
 
-示例位于 [`cmd/hello.js`](../../cmd/hello.js)，返回文本由 [`utils/f.js`](../../utils/f.js) 中的 `templateGreeting` 生成。`upper` 子命令演示把问候语转为大写。
+示例位于 [`cmd/hello.js`](../../cmd/hello.js)。`upper` 子命令演示把问候语转为大写。
 
 有效的新脚本默认启用，不需要逐个进行信任审批或创建签名密钥。显式禁用、必填配置缺失、身份冲突或主程序服务/授权问题仍可能阻止运行。需要调整时，右键托盘图标打开“脚本配置”，或选中命令按 F1，根据具体提示处理。详见[脚本配置](../authoring/configuration.md)。
 

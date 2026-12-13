@@ -23,11 +23,6 @@ or calls `main` in the same way.
 
 This application is an ES module package. Prefer `.js` and named exports.
 
-```js
-import {templateGreeting} from '#/utils/f.js'
-// For an actual shared module, use fastjs-runtime/<verified-relative-path>.
-```
-
 `#/...` resolves relative to the package that contains the import. In this
 application it points here; in runtime source it points to the runtime. Do not
 copy runtime aliases into unrelated ordinary Node projects.
