@@ -94,9 +94,13 @@ accesses share the live root object. Different script IDs have separate objects.
 
 A held root or nested proxy keeps its acquisition identity and bucket. After
 midnight/Monday, reacquire the getter for the new bucket; an old reference still
-targets the old bucket, even when passed to another handler. Daily records expire
-three days after a successful write, weekly records after 21 days. Reading alone
-does not renew them. These are expiring working data, not a permanent archive.
+targets the old bucket, even when passed to another handler. JavaScript daily
+records expire at the local midnight after the following calendar day. On its
+first database access each day, the runtime removes older daily records,
+including those written by older versions. Pending saves for a retired daily
+bucket are discarded, and `atomicDataUpdate` rejects for that bucket. Weekly
+records expire 21 days after a successful write. Reading alone does not renew
+expiration.
 
 Assignments, deletes, nested changes and array operations (`push`, `splice`,
 `sort`, or changing `length`) schedule automatic saving after about one second.
