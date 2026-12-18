@@ -222,10 +222,10 @@ Do not spread `f` into a replacement object: doing so loses its prototype access
 
 | Call | Return / behavior |
 | --- | --- |
-| `f.info(message, isShow, {tag, isFromSelf} = {})` | Normally `undefined`; formatted, batched information, normally later-display unless immediate display is requested. Calls are debounced around 150 ms. A tag groups/replaces related output; `tag === '__temp'` returns `Promise<boolean>` for temporary delivery. |
-| `f.log(message, isShow, {tag, isFromSelf} = {})` | `undefined`; informational UI output plus Host INFO persistence for an existing managed script identity. Each call is sent separately; display is deferred by default. `__temp` remains memory-only and returns its delivery result. |
+| `f.info(message, isShow, tag?, isFromSelf?)` | Formatted, batched information with deferred display by default. Calls are debounced around 150 ms. A tag groups or replaces related output. The return value is usually `undefined`. The tag `'__temp'` returns `Promise<boolean>` for temporary delivery. |
+| `f.log(message, isShow, tag?, isFromSelf?)` | Informational UI output plus Host INFO persistence for an existing managed script identity. Each call is sent separately. Display is deferred by default. The return value is usually `undefined`. The tag `'__temp'` stays in memory and returns its delivery result. |
 | `f.error(message, isShow = true, tag)` | `undefined`; independent error diagnostics with stacks and automatic source attribution. |
-| `f.show(message, isAutoClose = true, {tag, isError} = {})` | `undefined`; requests a popup, with optional deduplication tag. `isError` is true only when explicitly true. |
+| `f.show(message, isAutoClose = true, tag?, isError?)` | Requests a popup and returns `undefined`. The optional tag deduplicates popups. Error styling requires `isError` to be `true`. |
 | `f.showToast(message, isError = true)` | `undefined`; sends a native toast request. Use `false` for non-error output. |
 | `f.tip(text, isError)` | `undefined`; sends a completion/info hint; an identifier-like word can be treated as completion text. |
 | `await f.copyUi(textOrCallback, ...args)` | A Fast UI command-link string. Text may be stored in temporary local DB state; callbacks are registered in runtime memory. Creating the string does not itself copy anything. |
@@ -233,7 +233,7 @@ Do not spread `f` into a replacement object: doing so loses its prototype access
 
 ```js
 // Inside an already-loaded command's main function.
-f.info('Preview ready', true, {tag: 'example-preview'})
+f.info('Preview ready', true, 'example-preview')
 f.showToast('Preview ready', false)
 ```
 
@@ -315,7 +315,7 @@ f.info([
 ## Timing and subscriptions
 
 - `await f.sleep(milliseconds)` returns `Promise<void>` after a timer. It does not check application readiness.
-- `f.once(key, callback, {args = []} = {})` invokes the first callback at most once for a caller-scoped runtime cache key and returns `undefined`.
+- `f.once(key, callback, args = [])` invokes the first callback at most once for a caller-scoped runtime cache key and returns `undefined`. Pass callback arguments as an array. Existing calls can still pass `{args}`.
 - `f.debounce(key, callback, options = {})` and `f.throttle(...)` return `undefined`. A numeric `options` value means a delay; default delay is 150 ms. They retain the latest callback under a caller-scoped key, capture registration identity and cache the Lodash wrapper. Use a distinctive key within that caller, capture needed values in a closure, and do not await these as job completion. Reusing a key in that scope does not rebuild its first timing configuration.
 - `f.whenShow(processName, callback)` registers callbacks for a process name without `.exe`; it returns no unsubscribe handle.
 - `f.subscribeOnTopChanged(callback)` and `f.subscribeOnWindowLocationChanged(callback)` are installed by `fast.js`; each returns an unsubscribe function. The latter handles geometry changes without rerunning foreground-window handlers. Clean up listeners when the owning component stops or reloads.

@@ -256,10 +256,9 @@ fallback or no configured action, not an undisclosed global value. This is the
 | `f.condaActivate({activationScript = ''})` | Returns an explicit existing absolute script path, otherwise checks active Conda and standard system/current-user locations; throws if no usable path is found |
 | `f.isPc({targetHostname = ''})` | Case-insensitive exact hostname match; empty selection always returns `false` |
 | `f.isEditFast({additionalProjectRoots = []})` | Adds optional absolute roots to runtime/application roots while retaining existing product/editor heuristics; not a general containment/security check |
-| `await f.normalizeGotoFilePath(file, hwnd, {sourcePathMappings = {}})` | Applies optional source-prefix → absolute-directory mappings; longest directory-boundary prefix wins |
+| `await f.normalizeGotoFilePath(file, hwnd, sourcePathMappings = {})` | Takes a source-prefix → absolute-directory map directly. The longest directory-boundary prefix wins. Existing calls can still pass `{sourcePathMappings}`. |
 | `await f.gotoJs(file, {isCurrentWindow, process, hwnd, sourcePathMappings} = {})` | Passes source path mappings to path normalization, then uses existing editor navigation |
 | `f.restart({restartScript = ''})` | Requires an explicit existing absolute `.bat`/`.cmd` path and rejects shell metacharacters; missing configuration fails before launch or host exit |
-| `await f.speak(text, {speechEndpoint = ''})` | Requires an explicit HTTP(S) endpoint; missing/invalid configuration fails before sending; returns `false` on request failure and `true` on accepted HTTP completion |
 
 Use `dir`, `file`, `list<dir>` and `yaml` fields as appropriate; a source-path
 mapping is an object-valued `yaml` setting. A source
@@ -272,8 +271,7 @@ normalization is not proof of containment, existence or permission.
 existence, not every directory/file-kind or launch precondition. A caller must
 verify the actual target. Returning a Conda path does not activate an environment.
 `restart` retains its debounced batch-launch/host-exit flow and is not an awaitable
-restart-completion API. A successful `speak` HTTP response is not proof that audio
-played. Do not exercise these helpers as a documentation or syntax check.
+restart-completion API.
 
 ### Editor executable options
 
