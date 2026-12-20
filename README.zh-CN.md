@@ -14,7 +14,7 @@
 
 **把繁琐的电脑操作，变成随手可用的命令。**
 
-FastGoTo 把命令、快捷输入、热键、一键处理、自动化和笔记整合到 Windows 日常操作中。你可以在主程序中快速查找、定位和执行这些功能，也可以用 JavaScript 动态脚本组合 OCR、图像识别、窗口操作和输入，编写自己的命令。
+`fastjs` 是 FastGoTo 的 JavaScript 脚本模板，用来扩展桌面命令、定制快捷输入和自动化 Windows 操作。使用模板时，先安装 FastGoTo，再下载或克隆本仓库，在项目文件夹中运行 `npm install`，然后在 FastGoTo 主程序中选择该文件夹。
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/assets/fastgoto-capabilities-mobile-light.svg">

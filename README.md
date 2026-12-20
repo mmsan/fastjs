@@ -14,7 +14,7 @@
 
 **Turn repetitive computer tasks into commands at your fingertips.**
 
-FastGoTo brings commands, quick input, hotkeys, one-key processing, automation and notes to everyday Windows tasks. The main app makes these features easy to find, select and run. Use dynamic JavaScript scripts to build your own commands by combining OCR, image matching, window control and input.
+`fastjs` is the FastGoTo JavaScript script template for adding desktop commands, customizing quick input, and automating Windows tasks. To use the template, install FastGoTo first, then download or clone this repository, run `npm install` in the project folder, and select that folder in the FastGoTo app.
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/assets/fastgoto-capabilities-mobile-en.svg">
