@@ -30,6 +30,7 @@ The module named `f-input-commands.js` is spread directly into `f`; use `f.ctrlV
 | --- | --- |
 | `f.copyText(text, isTrimEmptiyLine)` | `undefined`; publishes a clipboard replacement, optionally trimming leading/trailing empty lines. No delivery acknowledgement. |
 | `await f.copyFiles(files)` | `Promise<void>`; replaces the clipboard with file references through the host. |
+| `await f.getTopWindow()` | Read the native foreground handle from the response **.data** string. Check it against the captured `fromWindow` before reading a selection and again before pasting. The cached `f.fast.currentWindow` alone can be stale. Bound the wait on transport errors. |
 | `await f.getClipboard(options = {})` | Host text data. The pinned wrapper logs a transport error without settling the Promise. It is not a structured snapshot of every clipboard format. |
 | `await f.ctrlC()` | Text: prefers a live input-capable editor bridge, then native copy. Empty bridge selection can return the current line plus `\n`. |
 | `await f.ctrlCUntilNotEmpty(deep = 0)` | Retries copy for roughly three seconds, with one stability retry; can still return empty text. |

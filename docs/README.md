@@ -18,6 +18,9 @@
 | 选择一种脚本类型 | [脚本编写索引](authoring/README.md) |
 | 编写搜索命令或子命令 | [命令](authoring/commands.md) |
 | 快捷插入文字或代码 | [输入](authoring/input.md) |
+| 不会写代码，想让智能体做一个一键处理命令 | [用自然语言定制润色文字](examples/polish/README.md) · [仅预览复制，还是允许填写？](authoring/processing.md#selected-text-actions) |
+| 展示智能体结果、复制正文、添加按钮、绘制对照表 | [快速看板排版示例](authoring/agent-results.md) |
+| 用本机 Antigravity 润色，避免闪出命令窗口 | [后台调用和标准输入示例](authoring/antigravity.md) |
 | 处理选区、剪贴板或代码 | [内容处理](authoring/processing.md) |
 | 响应热键、窗口、定时、文件或服务事件 | [触发器](authoring/triggers.md) |
 | 为脚本添加配置或整理为通用功能 | [脚本配置](authoring/configuration.md) |

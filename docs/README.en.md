@@ -21,6 +21,8 @@ method, locate its source directly. Stop expanding once the task's contract is k
 | Choose a script type | [Script authoring index](authoring/README.md) |
 | Write search commands or child commands | [Commands](authoring/commands.md) |
 | Insert text or code quickly | [Input](authoring/input.md) |
+| Display an agent result or launch Antigravity on Windows | [Quick Board patterns](authoring/agent-results.md) · [Windowless CLI setup](authoring/antigravity.md) (Chinese guides with JS examples) |
+| Ask a coding agent to build a selection action | [Polish text, preview and apply in Notepad (Chinese guide, JS example)](examples/polish/README.md) · [Copy-only or explicit write-back?](authoring/processing.md#selected-text-actions) |
 | Process selections, clipboard content, or code | [Content processing](authoring/processing.md) |
 | Respond to hotkey, window, timer, file, or service events | [Triggers](authoring/triggers.md) |
 | Add script configuration or turn a script into a reusable feature | [Script configuration](authoring/configuration.md) |

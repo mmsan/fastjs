@@ -158,6 +158,16 @@ See [optional integrations](optional-integrations.md) and
 Private migration values, adapter UUID selections and business schemas are not
 part of this documentation or the generic application template.
 
+## Selection actions and preview links
+
+For the agent-assisted text example, the more recent source review used
+runtime `637d5dc` (handlers/clipboard.js, handlers/focus.js, fast.js,
+utils/f-ui.js, utils/f-input-commands.js, request/copy.js) and Host `b492e4d`
+(fast/MainWindow.xaml.cs, fast/CmdBeanHandler.cs, fast/loader/Js.cs,
+fast/proto/ExeImpl.cs). These local review points do not assert a specific
+published package or installed binary. Check your installed versions if
+behavior differs. A CLI response does not establish native paste behavior.
+
 ## Read a narrow source slice
 
 The topic pages identify the relevant module. Open that module at its pinned

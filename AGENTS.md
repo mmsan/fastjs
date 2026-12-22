@@ -18,6 +18,13 @@ adding OS, file, network, clipboard, background or external-service actions.
 Use [pinned sources](docs/reference/sources.md) to verify a missing contract;
 do not invent an API or infer its signature from its name.
 
+For a selected-text action, use the [selection guide](docs/authoring/processing.md#selected-text-actions)
+to choose between copy-only output and explicit write-back before installing files.
+
+For an agent-backed command, follow the [Quick Board result patterns](docs/authoring/agent-results.md)
+for native copyable text, optional actions and comparison tables. When using
+Antigravity on Windows, see [background CLI launch](docs/authoring/antigravity.md).
+
 ## Editing rules
 
 - Put scripts directly in their functional directories; no redundant `my/` layer.

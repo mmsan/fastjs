@@ -2,6 +2,9 @@
 
 Put application scripts directly in a functional directory. Use `.js` ESM and named exports. Do not add another `my/` layer or copy shared runtime infrastructure into this template.
 
+For agent output, prefer [a copyable draft or a comparison table](agent-results.md).
+For Windows Antigravity jobs, use [the native background launch pattern](antigravity.md).
+
 Read only the page for the trigger you are implementing:
 
 | Intent | Directory and contract | Read |
@@ -11,7 +14,7 @@ Read only the page for the trigger you are implementing:
 | Expand editor input | `input/`: `main(options)`, explicit input API | [Input](input.md) |
 | Transform an editor selection | `code/`: `main(context)` returns replacement text | [Processing](processing.md#code-transformers) |
 | Handle the host's copy workflow | `copy/`: `main(options)` returns a handled boolean | [Processing](processing.md#copy-workflow) |
-| Offer clipboard actions | `clipboard-cmd/<type>/`: `getCmds(content)` and `run(command)` | [Processing](processing.md#clipboard-command-providers) |
+| Offer clipboard actions | `clipboard-cmd/<type>/`: `getCmds(content)` and `run(command)` | [Processing](processing.md#clipboard-command-providers) · [Selection actions](processing.md#selected-text-actions) |
 | Offer foreground-window actions | `focus-cmd/`: `getCmds(context)` and `run(command)` | [Processing](processing.md#focus-command-providers) |
 | Offer command-window query actions | `on-input/`: `getCmds({input})` and `run(command)` | [Processing](processing.md#query-command-providers) |
 | Receive an HTTP request | `api/`: `main(body)` | [Triggers](triggers.md#http-api) |

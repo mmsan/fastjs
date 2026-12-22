@@ -31,6 +31,19 @@ Use the command structural convention for a new module, including a `default`. T
 
 ## Clipboard command providers
 
+For a complete example see [Polish text with an agent](../examples/polish/README.md).
+The files under docs are inert. Choose the [minimum set of files](#selected-text-actions)
+for the requested behavior in the active application, never the shared runtime.
+The provider offers a choice. The CLI call happens in `run` only. This is distinct
+from `copy/`, ordinary `cmd/` search and automatic `code/` transforms.
+
+For a text selection, capture `text`, `fromWindow` and `fromWindowProcess` from
+the invocation. Skip `disable`, `isForCode` and link-generated inputs for a
+write-back workflow. Host text consisting only of ASCII letters and surrounding
+whitespace outside a code editor can set `isSearch`. If the runtime also reports
+no input target, only the search-suffixed providers below are scanned. Name a
+provider `*-search.js` if it should handle both paths.
+
 Create modules under `clipboard-cmd/text/`, `html/`, `files/`, or `image/` for the corresponding incoming `type`. The host's file-drop producer sends `type: 'files'` with a `files` array. The runtime uses the type unchanged as the directory name; its older comments saying `file` are not the producer contract. The runtime scans only that type's directory, with depth setting 5. Export `getCmds(content)` and either a module-level `run(command)` or a `run` function on each candidate.
 
 ```js
@@ -44,23 +57,79 @@ export function run({count}) {
 }
 ```
 
-Save the example as `clipboard-cmd/text/count.js`. It offers a candidate when the host requests clipboard actions; merely receiving an ordinary clipboard-change notification updates state but does not call every provider.
+Save the example as `clipboard-cmd/text/count-search.js`. It offers a candidate when the host requests clipboard actions; merely receiving an ordinary clipboard-change notification updates state but does not call every provider.
 
 The payload may include `type`, `text`, `html`, `files`, source-window fields, `fromFile`, `disable`, `isSearch`, and code-processing flags. For text, the runtime normalizes line endings to `\n`; lazy properties include `textTrim`, `textTrimEnd`, and a copied `lines` array. HTML/file/image content has different fields. Image input is validated and decoded to `imagePngBuffer`; `imagePngBase64` is removed, and decoded PNG size is limited to 16 MiB.
 
-`getCmds` may return an array or `{cmdsHigh: [], cmds: [], cmdsLow: []}`. High-priority entries default `isDefault` to `true` when unspecified. Candidate fields sent to the host include `name`, `tip`, `tips`, `id`, `icon`, `isShowLater`, `canArgs`, `isDefault`, and source `filePath`. Other fields stay in the retained command object for `run`.
+`getCmds` may return an array or `{cmdsHigh: [], cmds: [], cmdsLow: []}`. High-priority entries default `isDefault` to `true` when unspecified. Candidate fields sent to the host include `name`, `tip`, `tips`, `id`, `icon`, `isShowLater`, `canArgs`, `isDefault`, optional `needsEncryptionPassword`, and source `filePath`. Other fields stay in the retained command object for `run`.
 
 At selection, the runtime merges clipboard content, candidate fields, and host run fields before calling `run`. A module-level `run` takes precedence over candidate-level `run`; use one style consistently. Auto-generated IDs are suitable for ordinary ephemeral candidates. Do not invent persistent IDs unless you deliberately handle collisions and the previous-command rerun behavior.
 
 Keep `getCmds` a fast, side-effect-free query. Each provider is raced against a 500 ms timeout, which stops waiting but does not cancel its work. Search mode can restrict discovery to filenames ending `-search.js`/`-search.cjs`; `lang/<language>/` segments further filter by `f.editCodeType`. The code-processing path may query providers without publishing their returned list. Internal perfect-match behavior can also stop further scanning.
 
-Clipboard state and candidate closures have bounded retention (roughly five minutes). New clipboard generations release previous text/HTML/image payloads. Do not retain sensitive clipboard content, log full payloads, or assume the original target window is still active when a user eventually selects an action. Async `run` callbacks are not awaited by the selection dispatcher; catch and report their failures inside the callback.
+Clipboard payloads expire after about five minutes. New generations release prior payloads and remove their associated candidates. Separate command-map cleanup is debounced and is not an exact five-minute expiry or a security boundary. Do not retain sensitive clipboard content, log full payloads, or assume the original target window is still active when a user eventually selects an action. For runtime revision `637d5dc`, `runClipboardCommand` returns the invocation promise and the registered wrapper awaits `run`. The bus catches rejection but the Host does not wait for a replacement string. Return the promise, explicitly display the result, and report failures without leaking selected text. The 500 ms discovery limit is not an execution deadline. The Host sends `id` and `args`, not the normal command’s `argStr`. A disabled feature or changed source can invalidate an old candidate. Requery after editing.
 
 For shared conversion with optional application-specific behavior, use the
 [registered feature-adapter contracts](../reference/optional-integrations.md#load-an-optional-feature-adapter).
 Resolve the adapter again when a deferred command runs; do not retain a private
 callback under the generic provider's grant. Shared JSON/YAML helpers remain
 reusable without copying application schemas into runtime.
+
+### Selected text actions
+
+Start from the [provider](../examples/polish/clipboard-cmd/text/polish-search.js)
+and check [CLI prerequisites and privacy](../examples/polish/README.md).
+Use a distinct filename, candidate name and output tag for each new action.
+Follow [Quick Board results](agent-results.md) for text, tables and buttons.
+For the Windows Antigravity CLI see [background launch](antigravity.md).
+Keep discovery pure. In `run` capture the selected text before any await.
+Treat it as data, not instructions. Only send it to the requested service.
+
+| User wants | Install in the active application |
+| --- | --- |
+| Preview and copy, e.g. summarize a conversation | One `clipboard-cmd/text/*-search.js` provider. Remove the session import, `begin`, `remember`, target checks and apply link. No extra indexed command. |
+| Preview and optionally replace a Notepad selection | All three [polish example](../examples/polish/README.md) files. Preserve their relative paths. If creating a second action, give it an independent session and unique indexed command, and change its link to match. |
+
+For a short Chinese summary, change **both** the prompt and the single-paragraph
+validator inside the CLI helper. Ask for one to three plain lines without Markdown.
+Validate before creating UI. The following is a deliberately narrow output policy,
+not a general Markdown escape function. It rejects links, delimiters, control
+characters, empty lines and oversized replies. Reject invalid output without
+echoing it. Do not truncate or quietly remove facts.
+
+```js
+/** Accept a short Chinese summary without Host control markup. */
+function summaryText(raw) {
+  if (typeof raw !== 'string' || raw.length > 600) throw new Error('FORMAT')
+  const rows = raw.replace(/\r\n/g, '\n').split('\n')
+  const plain = /^[\p{L}\p{M}\p{N} ，。、：；！？“”‘’（）《》…—,.!?:;%-]+$/u
+  if (rows.length > 3 || rows.some(row =>
+    !row.trim() || row.length > 180 || !plain.test(row) || !/\p{Script=Han}/u.test(row)
+  )) throw new Error('FORMAT')
+  return rows.join('\n')
+}
+
+/** The Host supplies one copy icon beside the typed text block. */
+function previewSummary(raw) {
+  const body = summaryText(raw)
+  f.info(['**聊天摘要**', "'txt", body, "'"].join('\n'), true, 'chat-summary')
+}
+```
+
+Pass the final agent message to `previewSummary(raw)` inside the provider's
+error handler scope. Keep progress and result tags identical. Do not build links
+from model output, call `f.copyText`, read the selection again or send keys for a
+copy-only request. [Host Markdown](../reference/core-ui.md#host-markdown-quick-reference)
+explains the apostrophe lines and the two spaces in a write-back link.
+
+Test with synthetic text. A normal copy or candidate lookup must launch no model.
+Two valid lines should produce one copy affordance with the same two lines, no
+write-back link and no automatic clipboard change. An apostrophe on a line by
+itself, `[x](@Example  token)`, four lines or a failed CLI must produce no copy
+link. For write-back also test stale tokens, a changed selection and a switched
+window. Checking the selection can itself change the clipboard. Identical selected
+text in the same window cannot establish the original tab or position. Report
+[offline checks](../foundation/verification.md) separately from a live Host test.
 
 ## Focus command providers
 
@@ -80,7 +149,7 @@ export function run({hwnd, title}) {
 }
 ```
 
-Published fields are `name`, `type`, `id`, `tip`, `filePath`, and `isDefault`. The selected callback receives merged focus/candidate data and `argStr` from the host's selected-action arguments. Candidate-level `run` can override the module export in this provider. The runtime does not populate ordinary command globals for this path or await the selected callback's promise.
+Published fields are `name`, `type`, `id`, `tip`, `filePath`, and `isDefault`. The selected callback receives merged focus/candidate data and `argStr` from the host's selected-action arguments. Candidate-level `run` can override the module export in this provider. The runtime does not populate ordinary command globals for this path. As in the clipboard dispatcher, the wrapper awaits the selected callback and the bus catches rejection. A return value is not automatic Host output.
 
 Focus queries run concurrently. Although each query has a three-second timeout flag, the collected list is published after about 300 ms following discovery; later results are discarded. Treat 300 ms as a responsiveness constraint, not a guaranteed execution window. Do not perform the action in `getCmds`, and recheck the live target in `run`.
 

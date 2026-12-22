@@ -269,8 +269,28 @@ full CommonMark/HTML support.
   table without a highlighted header; `===` applies the header/table style.
   Use `---` for count grids where the first row is data, not column names.
   Keep a label and count together in one cell, such as `Input 4000`.
+- For agent drafts, use a short fixed heading followed by a line containing
+  `'txt`, validated plain text on the next lines and a final line containing
+  only `'`. This creates a left rule and one built-in copy action for the body.
+  Reject standalone closing delimiters in the response. Do not append another
+  `f.copyUi` or put the title/actions inside the block.
+- For comparisons prefer ASCII `|` and `===` per column. This draws a header
+  with top and bottom rules and a final bottom rule. The box-drawing `│`
+  opts into vertical dividers. See [complete result examples](../authoring/agent-results.md).
 - For a native multiline quote, put a single ASCII apostrophe on its own line
   before and after the text. Do not substitute generic `>` quoting by assumption.
+
+For an explicit action next to a preview use a fixed command name and an
+opaque single-use token, for example `[填写](@FGPolishApply  opaqueToken)`.
+The two ASCII spaces separate the indexed command from its argument. The
+Host looks up a unique matching command, sets its arguments and invokes it.
+It does not bind a JavaScript closure to an arbitrary Markdown label.
+Use the command's `argStr` to look up the pending result, recheck the
+source window and selection, and expire or consume the token. A process
+scope such as `// >> ^notepad$` sets the Host's previous-window flag but
+does not prove the target is still correct. Use `await f.copyUi(value)` only for a separate inline copy action. Keep model output out of executable markup, including
+the visible body. The [worked example](../examples/polish/README.md) accepts
+a small plain-text alphabet and sends a fixed paste shortcut separately.
 
 Native heading example:
 
