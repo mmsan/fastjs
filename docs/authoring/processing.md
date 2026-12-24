@@ -46,6 +46,8 @@ provider `*-search.js` if it should handle both paths.
 
 Create modules under `clipboard-cmd/text/`, `html/`, `files/`, or `image/` for the corresponding incoming `type`. The host's file-drop producer sends `type: 'files'` with a `files` array. The runtime uses the type unchanged as the directory name; its older comments saying `file` are not the producer contract. The runtime scans only that type's directory, with depth setting 5. Export `getCmds(content)` and either a module-level `run(command)` or a `run` function on each candidate.
 
+**Start every clipboard `getCmds` with cheap rejection checks.** The runtime queries eligible scripts sequentially, so work on unrelated inputs delays later candidates. Check the mode, text length, prefix or file count as applicable. For example, a two-file action can start with `if (files?.length !== 2) return []`. Only parse content after these checks pass. Defer file reads, network requests and expensive transformations to `run` whenever candidate discovery does not need them.
+
 ```js
 export function getCmds({text}) {
   if (typeof text !== 'string' || !text.trim()) return []
